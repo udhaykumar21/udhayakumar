@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Simple Registration Form</title>
+
+<style>
+body {
+font-family: Arial;
+background: url("https://static.vecteezy.com/system/resources/thumbnails/011/886/366/small_2x/object-education-green-nature-background-with-stack-of-ancient-books-or-old-bible-open-paper-book-on-wooden-table-with-copy-space-concept-of-back-to-school-research-study-photo.jpg") no-repeat center center/cover;
+height: 100vh;
+margin: 0;
+}
+
+/* Form Box */
+.form-box {
+width: 350px;
+margin: 80px auto;
+padding: 20px;
+background: rgba(255, 255, 255, 0.9); /* slight transparency */
+border-radius: 8px;
+box-shadow: 0 0 15px black;
+}
+
+/* Inputs */
+input {
+width: 100%;
+padding: 8px;
+margin: 8px 0;
+}
+
+/* Error text */
+.error {
+color: red;
+font-size: 14px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="form-box">
+<h2>Student Registration</h2>
+
+<form onsubmit="return validateForm()">
+<label>Name:</label>
+<input type="text" id="name">
+<div id="nameError" class="error"></div>
+
+<label>Email:</label>
+<input type="text" id="email">
+<div id="emailError" class="error"></div>
+
+<label>Password:</label>
+<input type="password" id="password">
+<div id="passwordError" class="error"></div>
+
+<label>Confirm Password:</label>
+<input type="password" id="confirmPassword">
+<div id="confirmError" class="error"></div>
+
+<input type="submit" value="Register">
+</form>
+</div>
+
+<script>
+function validateForm() {
+
+var name = document.getElementById("name").value;
+var email = document.getElementById("email").value;
+var password = document.getElementById("password").value;
+var confirmPassword = document.getElementById("confirmPassword").value;
+
+document.getElementById("nameError").innerHTML = "";
+document.getElementById("emailError").innerHTML = "";
+document.getElementById("passwordError").innerHTML = "";
+document.getElementById("confirmError").innerHTML = "";
+
+var isValid = true;
+
+if (name == "") {
+document.getElementById("nameError").innerHTML = "Name is required";
+isValid = false;
+}
+
+var emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+if (email == "") {
+document.getElementById("emailError").innerHTML = "Email is required";
+isValid = false;
+} else if (!email.match(emailPattern)) {
+document.getElementById("emailError").innerHTML = "Enter a valid email";
+isValid = false;
+}
+
+if (password == "") {
+document.getElementById("passwordError").innerHTML = "Password is required";
+isValid = false;
+} else if (password.length < 6) {
+document.getElementById("passwordError").innerHTML = "Password must be at least 6 characters";
+isValid = false;
+}
+
+if (confirmPassword == "") {
+document.getElementById("confirmError").innerHTML = "Please confirm password";
+isValid = false;
+} else if (password != confirmPassword) {
+document.getElementById("confirmError").innerHTML = "Passwords do not match";
+isValid = false;
+}
+
+return isValid;
+}
+</script>
+
+</body>
+</html>
